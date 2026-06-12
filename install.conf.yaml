@@ -11,6 +11,9 @@
     ~/.gitconfig:
       path: git.conf
       force: true
+    ~/.p10k.zsh:
+      path: ./zsh/.p10k.zsh
+      force: true
 
 - shell:
   - description: Installing submodules
