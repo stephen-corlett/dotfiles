@@ -11,12 +11,15 @@
     ~/.gitconfig:
       path: git.conf
       force: true
+    ~/.p10k.zsh:
+      path: ./zsh/.p10k.zsh
+      force: true
 
 - shell:
   - description: Installing submodules
     command: git submodule update --init --recursive
   - description: Installing oh-my-zsh
-    command: $([[ -d "$HOME/.oh-my-zsh" ]] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" --unattended --keep-zshrc)
+    command: '[ -d "$HOME/.oh-my-zsh" ] || RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
   - description: Installing Powerlevel10k
     command: repo=https://github.com/romkatv/powerlevel10k &&
       target=${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/powerlevel10k &&
